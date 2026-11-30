@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS and editor
+.DS_Store
+.vscode/
+
+# Test cache
+.pytest_cache/
+.coverage
+
+# Large/private datasets and local data
+amazon_last_mile_data/
+cleaned_data/
+data/
+files/
+files 2/
+backup_before_final_fixes/
+project_results_for_review.zip
+project_results_for_share.txt
+
+# Local generated outputs and model files
+outputs/
+models/*.keras
+models/*.h5
+
+# Secrets
+.env
