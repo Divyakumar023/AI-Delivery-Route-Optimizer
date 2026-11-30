@@ -269,10 +269,16 @@ def build_route_map(
             raise RoadRoutingError("No road route options are available for the selected leg.")
         if not 0 <= selected_option_index < len(route_options):
             raise ValueError("The selected road route option is out of range.")
-    m = folium.Map(location=[float(inst.lat[0]), float(inst.lng[0])], zoom_start=12, tiles="OpenStreetMap")
+    m = folium.Map(
+        location=[float(inst.lat[0]), float(inst.lng[0])],
+        zoom_start=12,
+        tiles="OpenStreetMap",
+        control_scale=True,
+    )
     folium.Marker([float(inst.lat[0]), float(inst.lng[0])], tooltip=f"Depot ({inst.station_code or 'Station'})",
                   icon=folium.Icon(color="black", icon="home", prefix="fa")).add_to(m)
     names = show or list(solutions)
+    map_points = [(float(inst.lat[0]), float(inst.lng[0]))]
     for a_idx, name in enumerate(names):
         sol = solutions[name]
         route_data = []
@@ -280,6 +286,7 @@ def build_route_map(
         for vehicle_index, r in enumerate(sol.routes):
             sequence = [0] + r + [0]
             coords = tuple((float(inst.lat[n]), float(inst.lng[n])) for n in sequence)
+            map_points.extend(coords)
             legs = _road_legs(coords) if r else ()
             for leg_index, (_, distance_m) in enumerate(legs):
                 if selected_leg is not None and (
@@ -314,6 +321,7 @@ def build_route_map(
                         option_color = col if is_selected else ALTERNATIVE_ROUTE_COLORS[
                             color_index % len(ALTERNATIVE_ROUTE_COLORS)
                         ]
+                        map_points.extend(option.geometry)
                         duration = (
                             f" · estimated {option.duration_s / 60:.0f} min"
                             if option.duration_s is not None else ""
@@ -322,6 +330,13 @@ def build_route_map(
                             f"{html.escape(option.label)} · road distance {option.distance_m / 1000:.2f} km"
                             f"{duration}"
                         )
+                        if is_selected:
+                            folium.PolyLine(
+                                option.geometry,
+                                color="#ffffff",
+                                weight=11,
+                                opacity=0.95,
+                            ).add_to(grp)
                         folium.PolyLine(
                             option.geometry,
                             color=option_color,
@@ -337,7 +352,13 @@ def build_route_map(
                         f"{html.escape(str(inst.node_ids[destination]))} · "
                         f"road distance {distance_m / 1000:.2f} km"
                     )
-                    folium.PolyLine(points, color=col, weight=3, opacity=0.8, tooltip=tooltip).add_to(grp)
+                    map_points.extend(points)
+                    folium.PolyLine(
+                        points, color="#ffffff", weight=7, opacity=0.9
+                    ).add_to(grp)
+                    folium.PolyLine(
+                        points, color=col, weight=4, opacity=0.9, tooltip=tooltip
+                    ).add_to(grp)
             for order, n in enumerate(r, 1):
                 tip = f"{name} v{v + 1} stop #{order} (id {inst.node_ids[n]})"
                 if inst.demand is not None:
@@ -369,4 +390,10 @@ def build_route_map(
                     ).add_to(grp)
         grp.add_to(m)
     folium.LayerControl(collapsed=False).add_to(m)
+    if map_points:
+        min_lat = min(point[0] for point in map_points)
+        min_lng = min(point[1] for point in map_points)
+        max_lat = max(point[0] for point in map_points)
+        max_lng = max(point[1] for point in map_points)
+        m.fit_bounds([[min_lat, min_lng], [max_lat, max_lng]], padding=[32, 32], max_zoom=14)
     return m
