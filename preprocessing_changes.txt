@@ -1,0 +1,269 @@
+# MASTER PROMPT: Build a Complete AI-Based Intelligent Delivery Route Optimization System
+
+Act as a senior AI/ML engineer, Python developer, data scientist, software architect and technical mentor.
+
+I am a college student developing my final-year project titled:
+
+**AI-Based Intelligent Delivery Route Optimization System**
+
+I have attached two documents:
+1. My Milestone 2 project document.
+2. A research paper related to my project.
+
+Read both documents carefully before starting. Treat my Milestone 2 document as the primary project specification. Use the research paper as a supporting technical reference.
+
+## 1. Your main responsibility
+
+Build the complete, functional project in Python.
+
+**IMPORTANT: I am handling all dataset preprocessing separately with ChatGPT. Your responsibility is ONLY project development and implementation.**
+
+Do NOT:
+- Perform dataset preprocessing or cleaning.
+- Inspect or validate my raw dataset.
+- Recreate preprocessing scripts.
+- Change my approved project methodology.
+- Replace the DNN with a different ML model.
+- Invent dataset records, model results or accuracy values.
+- Claim that a model has been trained when it has not.
+
+Do not spend time asking me to upload raw datasets.
+
+## 2. Project components
+
+### A. Deep Neural Network for travel-time prediction
+
+Implement the DNN described in my Milestone 2 document.
+
+Use TensorFlow/Keras.
+
+Include:
+- Model architecture exactly as specified in the milestone.
+- Model compilation and training.
+- Training and validation loops.
+- Model saving and loading.
+- Travel-time prediction.
+- Evaluation on the test dataset.
+- Training history plots.
+- Actual versus predicted travel-time plots.
+
+Implement separate modules for training, prediction and evaluation.
+
+The system must support loading preprocessed train, validation and test files from configurable paths.
+
+Do not train on fabricated data.
+
+### B. Intelligent route optimization
+
+Use Google OR-Tools.
+
+Implement the vehicle routing optimization system using the prepared inputs.
+
+Support the following wherever the prepared data provides the required information:
+- Vehicle capacity constraints.
+- Delivery time windows.
+- Package service times.
+- Depot/station constraints.
+- Multiple delivery stops.
+- Travel-time costs.
+
+Integrate the DNN's predicted travel times into the optimization process.
+
+Keep the routing matrix directional if the prepared travel-time data is directional.
+
+Handle stops without time windows appropriately. Do not invent time-window values.
+
+### C. Baseline algorithms
+
+Implement:
+1. Nearest Neighbor.
+2. Clarke-Wright Savings.
+
+Compare both algorithms against the proposed DNN + OR-Tools approach.
+
+Use the same input routes, constraints and evaluation methodology wherever possible to ensure a fair comparison.
+
+### D. Streamlit dashboard
+
+Build a professional, modern and attractive Streamlit web application.
+
+Include these pages or sections:
+
+1. Home / Project Overview
+2. Dataset Overview
+3. Travel-Time Prediction
+4. Intelligent Route Optimization
+5. Interactive Route Map
+6. Baseline Algorithm Comparison
+7. Model Evaluation
+8. Performance Analytics
+
+Dashboard features:
+- Route and delivery statistics from actual loaded files.
+- Input fields for route optimization.
+- Predicted travel times.
+- Optimized delivery sequences.
+- Interactive maps showing depots and delivery stops.
+- Comparison charts for all algorithms.
+- Actual versus predicted travel-time visualizations.
+- MAE, RMSE and R² metrics.
+- Total travel time and route distance where available.
+- Optimization execution time.
+- Improvement percentage compared with baselines.
+
+Never display fabricated results. If the model has not been trained or data has not been connected, display a clear message explaining what is missing.
+
+### E. Model evaluation
+
+Implement:
+- Mean Absolute Error (MAE).
+- Root Mean Squared Error (RMSE).
+- R² score.
+- Training and validation loss.
+- Total route travel time.
+- Total route distance, where available.
+- Optimization execution time.
+- Baseline comparison.
+- Percentage improvement.
+
+Save evaluation results in a structured format.
+
+## 3. Project architecture
+
+Create a clean, modular project structure similar to:
+
+AI_Delivery_Route_Optimizer/
+│
+├── app.py
+├── config.py
+├── requirements.txt
+├── README.md
+│
+├── src/
+│   ├── dnn_model.py
+│   ├── train_model.py
+│   ├── predict.py
+│   ├── evaluate_model.py
+│   ├── route_optimizer.py
+│   ├── baseline_algorithms.py
+│   ├── visualization.py
+│   ├── data_loader.py
+│   └── utils.py
+│
+├── data/
+│   ├── raw/
+│   └── processed/
+│
+├── models/
+├── outputs/
+│   ├── plots/
+│   └── reports/
+│
+└── tests/
+
+You may improve this structure if needed, but keep the project modular and easy to understand.
+
+## 4. Data integration requirements
+
+I will provide the preprocessed data separately later.
+
+Create configurable paths for the following expected inputs:
+
+- DNN training CSV.
+- DNN validation CSV.
+- DNN test CSV.
+- DNN scaling metadata JSON.
+- Prepared OR-Tools stop data.
+- Travel-time matrix or prepared travel-time data.
+- Route-level information, if required.
+
+Do not assume these files already exist.
+
+Create a clear data-loading interface that can be connected to the actual files later.
+
+If a required file is missing, show a helpful error message explaining:
+- Which file is missing.
+- Where it should be placed.
+- Which configuration setting controls its path.
+
+Do not create fake replacement records.
+
+## 5. Technical requirements
+
+Use:
+- Python 3.11.
+- TensorFlow/Keras.
+- Pandas.
+- NumPy.
+- Scikit-learn.
+- Google OR-Tools.
+- Streamlit.
+- Plotly.
+- Folium or another suitable mapping library.
+
+The application must be compatible with macOS and a MacBook Air with 16 GB RAM.
+
+Use memory-efficient loading and avoid unnecessarily loading huge files into memory.
+
+## 6. Software quality
+
+- Write complete, executable Python code.
+- Avoid pseudocode and incomplete functions.
+- Add comments explaining important logic.
+- Use clear variable and function names.
+- Handle exceptions properly.
+- Add software-level tests.
+- Avoid unnecessary dependencies.
+- Keep the interface professional and responsive.
+- Ensure that dashboard buttons and features perform real actions.
+- Do not leave nonfunctional buttons or fake charts.
+
+## 7. Development and delivery process
+
+Work in stages:
+
+**Stage 1:** Read the attached documents and extract the exact project requirements and DNN architecture.
+
+**Stage 2:** Create the complete project folder structure and configuration.
+
+**Stage 3:** Implement the DNN model, training, prediction and evaluation modules.
+
+**Stage 4:** Implement OR-Tools route optimization.
+
+**Stage 5:** Implement Nearest Neighbor and Clarke-Wright Savings baselines.
+
+**Stage 6:** Integrate the modules into the Streamlit dashboard.
+
+**Stage 7:** Run software-level tests using small synthetic test fixtures only. Clearly label these as software tests, not actual project results. Do not use them to claim model accuracy.
+
+**Stage 8:** Prepare the README with exact macOS installation, setup and execution commands.
+
+## 8. Final delivery
+
+I want you to create the actual project files, not just explain how to create them.
+
+If possible, provide the complete project as a downloadable ZIP file.
+
+Also provide:
+- Project folder structure.
+- List of implemented modules.
+- Dependencies.
+- Exact terminal commands for macOS.
+- Instructions for connecting my preprocessed data later.
+- How to train the DNN.
+- How to run route optimization.
+- How to launch the Streamlit dashboard.
+- Any remaining limitations clearly identified.
+
+## 9. Strict instructions
+
+- Follow my Milestone 2 methodology.
+- Do not change the project's approved scope.
+- Do not perform dataset preprocessing.
+- Do not ask me to upload raw data.
+- Do not fabricate results.
+- Do not claim successful training without actual training.
+- Do not stop after creating only a basic dashboard.
+- Build the complete software implementation with working integration points.
+
+Start by reading the two attached documents, then proceed to build the project. If an implementation detail is not specified in the documents, make a reasonable engineering decision and clearly document it rather than silently changing the methodology.
