@@ -108,6 +108,7 @@ def test_route_map_draws_osrm_geometry_and_shows_road_distances(monkeypatch):
     assert "road distance 1.25 km" in rendered
     assert "3.8 road km" in rendered
     assert "OR-Tools" in rendered
+    assert "Satellite" in rendered
 
 
 def test_long_routes_are_chunked_and_osrm_failures_are_reported(monkeypatch):

@@ -275,6 +275,11 @@ def build_route_map(
         tiles="OpenStreetMap",
         control_scale=True,
     )
+    folium.TileLayer(
+        tiles="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        attr="Esri",
+        name="Satellite",
+    ).add_to(m)
     folium.Marker([float(inst.lat[0]), float(inst.lng[0])], tooltip=f"Depot ({inst.station_code or 'Station'})",
                   icon=folium.Icon(color="black", icon="home", prefix="fa")).add_to(m)
     names = show or list(solutions)

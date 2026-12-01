@@ -334,7 +334,6 @@ st.sidebar.markdown(
 )
 page = st.sidebar.radio("Navigation", PAGES, format_func=lambda label: f"{PAGE_MARKS[label]}  {label}")
 st.sidebar.markdown("---")
-st.sidebar.caption("Data folder:\n`" + str(config.PREPARED_DIR) + "`\n\nChange with the PREPARED_DIR environment variable.")
 
 routes, routes_err = try_load(get_routes)
 stops, stops_err = try_load(get_stops)
@@ -490,16 +489,16 @@ elif page == "Route Optimization":
     for n in inst.notes:
         st.caption("ℹ️ " + n)
     st.subheader("Settings")
-    sources = {"haversine": pipeline.COST_SOURCES["haversine"]}
-    if model_available():
-        sources["dnn"] = pipeline.COST_SOURCES["dnn"]
+    dnn_available = model_available()
+    sources = {"haversine": pipeline.COST_SOURCES["haversine"],
+               "dnn": pipeline.COST_SOURCES["dnn"]}
     if actual_available():
         sources["actual"] = pipeline.COST_SOURCES["actual"]
     src_key = st.radio("Cost matrix", list(sources), format_func=lambda k: sources[k], horizontal=False)
-    if "dnn" not in sources:
+    if not dnn_available:
         st.caption("DNN costs unavailable until the model is trained.")
     eval_actual = st.checkbox("Score the routes with ACTUAL travel times (fair test of DNN-planned routes)",
-                              value=False, disabled=not (src_key == "dnn" and "actual" in sources))
+                              value=False, disabled=not (src_key == "dnn" and dnn_available and "actual" in sources))
     algos = st.multiselect("Algorithms", pipeline.ALGORITHMS, default=pipeline.ALGORITHMS)
     c1, c2, c3 = st.columns(3)
     maxv = c1.number_input("Max vehicles (assumption, not a dataset value)", 1, 20, config.DEFAULT_MAX_VEHICLES)
@@ -512,7 +511,8 @@ elif page == "Route Optimization":
         st.warning("Straight-line costs are in metres and are NOT road distances; time windows/service times are not simulated in this mode.")
     if hard_tw_unavailable:
         st.warning("Hard time windows require travel-time costs. Select DNN-predicted or actual travel times.")
-    if st.button("Optimize route", type="primary", disabled=not algos or hard_tw_unavailable):
+    if st.button("Optimize route", type="primary",
+                 disabled=not algos or hard_tw_unavailable or (src_key == "dnn" and not dnn_available)):
         try:
             with st.spinner("Building cost matrix and optimizing..."):
                 pred = get_predictor() if src_key == "dnn" else None
